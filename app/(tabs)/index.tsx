@@ -1,17 +1,28 @@
+import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const festivals = [
-  { id: '1', name: 'Diwali', emoji: '🪔', color: '#FF6B35' },
-  { id: '2', name: 'Raksha Bandhan', emoji: '🧡', color: '#E91E8C' },
-  { id: '3', name: 'Birthday', emoji: '🎂', color: '#4CAF50' },
-  { id: '4', name: 'Eid', emoji: '🌙', color: '#2196F3' },
-  { id: '5', name: 'Holi', emoji: '🎨', color: '#9C27B0' },
-  { id: '6', name: 'Annaprashan', emoji: '🍚', color: '#FF9800' },
-  { id: '7', name: 'New Year', emoji: '🎆', color: '#F44336' },
-  { id: '8', name: 'Wedding', emoji: '💍', color: '#795548' },
+  { id: '1', name: 'Diwali', emoji: '🪔', color: '#FF6B35', route: '/diwali' },
+  { id: '2', name: 'Raksha Bandhan', emoji: '🧡', color: '#E91E8C', route: null },
+  { id: '3', name: 'Birthday', emoji: '🎂', color: '#4CAF50', route: null },
+  { id: '4', name: 'Eid', emoji: '🌙', color: '#2196F3', route: null },
+  { id: '5', name: 'Holi', emoji: '🎨', color: '#9C27B0', route: null },
+  { id: '6', name: 'Annaprashan', emoji: '🍚', color: '#FF9800', route: null },
+  { id: '7', name: 'New Year', emoji: '🎆', color: '#F44336', route: null },
+  { id: '8', name: 'Wedding', emoji: '💍', color: '#795548', route: null },
 ];
 
 export default function HomeScreen() {
+  const router = useRouter();
+
+  const handlePress = (item: any) => {
+    if (item.route) {
+      router.push(item.route);
+    } else {
+      alert(`${item.name} templates coming soon!`);
+    }
+  };
+
   return (
     <ScrollView style={styles.container}>
       {/* Header */}
@@ -32,10 +43,15 @@ export default function HomeScreen() {
           <TouchableOpacity
             key={item.id}
             style={[styles.card, { backgroundColor: item.color }]}
-            onPress={() => alert(`${item.name} templates coming soon!`)}
+            onPress={() => handlePress(item)}
           >
             <Text style={styles.cardEmoji}>{item.emoji}</Text>
             <Text style={styles.cardName}>{item.name}</Text>
+            {item.route && (
+              <View style={styles.newBadge}>
+                <Text style={styles.newBadgeText}>LIVE ✓</Text>
+              </View>
+            )}
           </TouchableOpacity>
         ))}
       </View>
@@ -109,6 +125,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#ffffff',
     textAlign: 'center',
+  },
+  newBadge: {
+    marginTop: 6,
+    backgroundColor: 'rgba(0,0,0,0.3)',
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  newBadgeText: {
+    color: '#ffffff',
+    fontSize: 10,
+    fontWeight: '700',
   },
   footer: {
     padding: 30,
